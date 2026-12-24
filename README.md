@@ -3,9 +3,9 @@
 **Summary**
 
 - 309 of the 389 values in the PCC column of Supplementary Table S7 (rows 81–389) equal, to all
-  four printed decimals, the numbers `-randi([1000 5000])/10000` drawn from MATLAB's default
+  printed decimals (four, or three for 5 values whose fourth decimal is zero), the numbers `-randi([1000 5000])/10000` drawn from MATLAB's default
   random stream (Mersenne Twister, seed 5489), draws 400–752. 248 match including the sign; 61
-  are printed with a + sign in front of the generated magnitude.
+  are printed as positive values with the generated magnitude.
 - The table presents these values as Pearson correlations between DNA methylation sites and gene
   expression in the TCGA ovarian cancer samples. The paper does not say they were simulated.
 - The table's own P-values do not fit its PCCs: for rows 81–389 the rank correlation between
@@ -143,7 +143,7 @@ pcc(344:363) = r(707:726);             % rows 344-363: draws 706-725
 pcc(364:381) = r(707:724);             % rows 364-381: draws 706-723 again
 pcc(382:389) = r(727:734);             % rows 382-389: draws 726-733
 
-% the 61 rows printed with a + sign
+% the 61 rows printed as positive values
 plus_rows = [86 89 93 100 131 168 175 190 194 198 201 206 211 213 219 222 226 229 230 233 ...
              236 240 241 247 252 253 257 259 263 264 268 270 275 276 281 286 287 292 293 299 ...
              304 307 309 314 316 322 332 335 336 339 342 343 345 355 361 366 367 380 381 386 387];
@@ -160,8 +160,8 @@ fprintf('%.4f\n', pcc(81:389));        % the PCC column, rows 81-389
   appear in the table in another order than in the stream: rows 122–128 (draws 508–514) sit
   between rows 86–121 (draws 418–453) and rows 129–164 (draws 454–489), for example.
 - **Repeated draws.** Rows 364–381 take draws 706–723, the same draws as rows 344–361.
-- **Signs.** The generated values are all negative. 61 rows print the same magnitude with a +
-  sign; the program above lists them. No search here found a generator rule for which rows are
+- **Signs.** The generated values are all negative. 61 rows print the same magnitude as a
+  positive value; the program above lists them. No search here found a generator rule for which rows are
   positive (see "Not explained").
 - **Printed precision.** Five values with a final zero are printed with three decimals
   (row 140 −0.343, row 144 −0.467, row 148 −0.215, row 184 −0.448, row 188 −0.476); the program
@@ -269,7 +269,7 @@ has all 309 rows, the uniform draw `u`, the exact generated value and the differ
 - **The P-value column.** Its values do not follow from the printed PCCs (observations 2 and 3).
   No generator rule tried here reproduces them (observation 8), and the `rngdetect`
   screen finds no match for the mantissas or the exponents (`screen/pvalue_parts/`).
-- **The signs.** Which 61 rows carry a + sign. In no window of 86 draws among the first 1,000,000 of the stream does one threshold
+- **The signs.** Which 61 rows are printed as positive values. In no window of 86 draws among the first 1,000,000 of the stream does one threshold
   separate the positive rows 215–300 from the negative ones (`checks.py` observation 11).
 - **Draws 0–399 and the 62 unused draws inside 400–752.** What they were used for is unknown;
   they may belong to other computations in the same MATLAB session.
@@ -292,7 +292,7 @@ has all 309 rows, the uniform draw `u`, the exact generated value and the differ
   floor() to four decimals, to 94 of these values ("Generator details" below). That is the same
   number as `-(999 + ceil(4001*u))/10000`: `floor(-(999 + 4001*u))` equals `-(999 +
   ceil(4001*u))`. The screen's 7 blocks (draws 426–721) all lie inside the 13 runs above, and
-  their 94 values plus the 2 it set aside (0.3551 and 0.229, printed with a + sign) equal this
+  their 94 values plus the 2 it set aside (0.3551 and 0.229, printed as positive values) equal this
   repository's transcription at the same draws (`checks.py` observation 12).
 - **`randi`.** `randi([1000 5000])` in MATLAB takes one `rand` draw per value; the program above
   writes it out as `999 + ceil(4001*rand)`, which does not depend on how `randi` is implemented.

@@ -7,7 +7,7 @@ a value on -0.1000 ... -0.5000 in steps of 0.0001. The table's rows take 13 cons
 draws from the first 753 draws of the stream.
 
 Writes compare.csv and exits non-zero unless every one of the 309 rows equals the generated
-value exactly, or equals it with the opposite sign (61 rows are printed with a + sign).
+value exactly, or equals it with the opposite sign (61 rows are printed as positive values).
 """
 
 import csv

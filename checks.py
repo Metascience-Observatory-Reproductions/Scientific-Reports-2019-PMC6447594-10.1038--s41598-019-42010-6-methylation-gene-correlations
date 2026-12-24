@@ -73,7 +73,7 @@ print(f"   rows 21-80: |PCC| from {a[20:80].min():.4f} to {a[20:80].max():.4f}; 
 print(f"   rows 1-20: PCC from {pcc[:20].min():.4f} to {pcc[:20].max():.4f}, all negative: {bool((pcc[:20] < 0).all())}")
 sign = collections.Counter(r["sign"] for r in cmp)
 print(f"   compare.csv: {sign['same']} rows printed with the generated (negative) sign, "
-      f"{sign['opposite']} printed with a + sign")
+      f"{sign['opposite']} printed as positive values")
 
 print("5. Stream positions used by rows 81-389 (0-based draws).")
 draws = [int(r["draw"]) for r in cmp]
